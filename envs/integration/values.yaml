@@ -1,15 +1,11 @@
-wezvaledgerapp:
-  wezvaledgerapp:
-    image:
-      tag: rel-46-1bf7b424
+# integration environment (namespace: ledger-integration)
+# Secrets come from Vault - do not put passwords here.
+ledger:
+  image:
+    tag: rel-46-1bf7b424
 ledgerSvc:
   ports:
-  - nodePort: 30000
+  - nodePort: 30002
     port: 8080
     protocol: TCP
     targetPort: 8080
-mysqlCreds:
-  database: "mywezvadb"
-  password: "password"
-  rootpassword: "password"
-  username: "wezvatech"

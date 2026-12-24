@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+    name: ledger-config
+    namespace: {{ .Release.Namespace }}
+data:
+    DB_URL: "jdbc:mysql://dev-ledger-mysql.cgpw86ey6ll7.us-east-1.rds.amazonaws.com:3306/ledgerdb"
+    DDL_AUTO: "update"
+    KAFKA_BOOTSTRAP_SERVERS: "b-1.fintechmskcluster.k592z5.c4.kafka.us-east-1.amazonaws.com:9094,b-2.fintechmskcluster.k592z5.c4.kafka.us-east-1.amazonaws.com:9094,b-3.fintechmskcluster.k592z5.c4.kafka.us-east-1.amazonaws.com:9094"
+    KAFKA_SECURITY_PROTOCOL: "SSL"
+    LEDGER_KAFKA_TOPIC: "ledger-transactions"
+    LEDGER_KAFKA_CONSUMER_TOPIC: "payment-events"
+

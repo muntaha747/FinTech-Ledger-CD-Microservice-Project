@@ -1,15 +1,12 @@
-wezvaledgerapp:
-  wezvaledgerapp:
-    image:
-      tag: fb-45-f3ed8f72
+# functional environment (namespace: ledger-functional)
+# Secrets come from Vault - do not put passwords here.
+ledger:
+  image:
+    repository: 503676493911.dkr.ecr.us-east-1.amazonaws.com/fintech-ledgerservice
+    tag: fb-45-f3ed8f72
 ledgerSvc:
   ports:
-  - nodePort: 30000
+  - nodePort: 30001
     port: 8080
     protocol: TCP
     targetPort: 8080
-mysqlCreds:
-  database: "mywezvadb"
-  password: "password"
-  rootpassword: "password"
-  username: "wezvatech"

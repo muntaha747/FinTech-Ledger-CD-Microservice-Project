@@ -1,49 +1,43 @@
+# Ledger chart default values.
+# Secrets are NOT stored here - they come from Vault via VaultStaticSecret
+# (templates/vault.yaml). DB/Kafka addresses are in templates/configmap.yaml
+# (CHANGE_ME_RDS_ENDPOINT / CHANGE_ME_MSK_BROKERS placeholders to fill).
+
+nameOverride: ""
+fullnameOverride: ""
+
+kubernetesClusterDomain: cluster.local
+
+# Must match templates/serviceaccount.yaml name and VaultAuth serviceAccount.
+serviceAccount:
+  create: true
+  name: ledger-serviceaccount
+
 ledgerSvc:
+  type: NodePort
   ports:
   - nodePort: 32000
     port: 8080
     protocol: TCP
     targetPort: 8080
-  type: NodePort
-kubernetesClusterDomain: cluster.local
-mysql:
-  mysql:
-    image:
-      repository: mysql
-      tag: "8.1"
+
+ledger:
+  replicas: 2
   nodeSelector: {}
-  replicas: 1
   tolerations: []
   topologySpreadConstraints: []
-mysqlCreds:
-  database: ""
-  password: ""
-  rootpassword: ""
-  username: ""
-mysqlSvc:
-  ports:
-  - port: 3306
-    protocol: TCP
-    targetPort: 3306
-  type: NodePort
-wezvaledgerapp:
   initMydb:
     image:
       repository: busybox
       tag: "1.28"
-  nodeSelector: {}
-  replicas: 2
-  tolerations: []
-  topologySpreadConstraints: []
-  wezvaledgerapp:
-    image:
-      repository: 747240980649.dkr.ecr.us-east-1.amazonaws.com/fintech-ledgerservice
-      tag: fb16
-    imagePullPolicy: IfNotPresent
-    resources:
-      limits:
-        cpu: 400m
-        memory: 1Gi
-      requests:
-        cpu: 100m
-        memory: 128Mi
+  image:
+    repository: 747240980649.dkr.ecr.us-east-1.amazonaws.com/fintech-ledgerservice
+    tag: fb16
+  imagePullPolicy: IfNotPresent
+  resources:
+    limits:
+      cpu: 400m
+      memory: 1Gi
+    requests:
+      cpu: 100m
+      memory: 128Mi

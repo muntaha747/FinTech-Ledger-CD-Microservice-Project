@@ -1,15 +1,11 @@
-wezvaledgerapp:
-  wezvaledgerapp:
-    image:
-      tag: rel17
+# uat environment (namespace: ledger-uat)
+# Secrets come from Vault - do not put passwords here.
+ledger:
+  image:
+    tag: rel17
 ledgerSvc:
   ports:
-  - nodePort: 30000
+  - nodePort: 30004
     port: 8080
     protocol: TCP
     targetPort: 8080
-mysqlCreds:
-  database: "mywezvadb"
-  password: "password"
-  rootpassword: "password"
-  username: "wezvatech"

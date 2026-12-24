@@ -16,7 +16,7 @@ serviceAccount:
 ledgerSvc:
   type: NodePort
   ports:
-  - nodePort: 32000
+  - nodePort: {{- toYaml .Values.ledgerSvc.ports | nindent 4 }}
     port: 8080
     protocol: TCP
     targetPort: 8080

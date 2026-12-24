@@ -2,7 +2,7 @@
 # Secrets come from Vault - do not put passwords here.
 ledger:
   image:
-    tag: rel-46-1bf7b424
+    tag: rel-72-ea0bae23
 ledgerSvc:
   ports:
   - nodePort: 30003

@@ -31,8 +31,8 @@ ledger:
       repository: busybox
       tag: "1.28"
   image:
-    repository: 747240980649.dkr.ecr.us-east-1.amazonaws.com/fintech-ledgerservice
-    tag: fb70
+    repository: 503676493911.dkr.ecr.us-east-1.amazonaws.com/fintech-ledgerservice
+    tag: rel-72-ea0bae23
   imagePullPolicy: IfNotPresent
   resources:
     limits:

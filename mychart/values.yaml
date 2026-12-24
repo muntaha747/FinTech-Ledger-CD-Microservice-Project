@@ -32,7 +32,7 @@ ledger:
       tag: "1.28"
   image:
     repository: 747240980649.dkr.ecr.us-east-1.amazonaws.com/fintech-ledgerservice
-    tag: fb16
+    tag: fb70
   imagePullPolicy: IfNotPresent
   resources:
     limits:

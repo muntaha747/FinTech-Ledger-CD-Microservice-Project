@@ -3,7 +3,7 @@
 ledger:
   image:
     repository: 503676493911.dkr.ecr.us-east-1.amazonaws.com/fintech-ledgerservice
-    tag: fb-45-f3ed8f72
+    tag: fb-70-17db26e8
 ledgerSvc:
   ports:
   - nodePort: 30001

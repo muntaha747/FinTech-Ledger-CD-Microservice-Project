@@ -31,6 +31,22 @@ spec:
   mount: secret
   path: ledger/rds
   destination:
-    name: ledger-mysql-creds
+    name: ledger-mysql-db-secret
     create: true
   refreshAfter: 60s
+---
+apiVersion: secrets.hashicorp.com/v1beta1
+kind: VaultStaticSecret
+metadata:
+  name: ledger-vault-ssl-secret
+  namespace: {{ .Release.Namespace }}
+spec:
+  vaultAuthRef: ledger-vault-auth
+  type: kv-v2
+  mount: secret
+  path: database/ssl
+  destination:
+    name: ledger-ssl-secret
+    create: true
+  refreshAfter: 60s
+

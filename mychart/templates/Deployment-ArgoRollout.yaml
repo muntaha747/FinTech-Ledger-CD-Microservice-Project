@@ -1,12 +1,18 @@
-apiVersion: apps/v1
-kind: Deployment
+apiVersion: argoproj.io/v1alpha1
+kind: Rollout
 metadata:
   name: ledger
   namespace: {{ .Release.Namespace }}
   labels:
     app: ledger
 spec:
-  replicas: 2
+  replicas: 1
+  revisionHistoryLimit: 3
+  strategy:
+    blueGreen:
+      activeService: ledger-svc
+      previewService: ledger-preview-svc
+      autoPromotionEnabled: false
   selector:
     matchLabels:
       app: ledger
@@ -16,6 +22,8 @@ spec:
         app: ledger
     spec:
       serviceAccountName: ledger-serviceaccount
+      imagePullSecrets:
+        - name: ecr-secret
       containers:
         - name: ledger
           image: "{{ .Values.ledger.image.repository }}:{{ .Values.ledger.image.tag }}"
@@ -29,12 +37,12 @@ spec:
             - name: DB_USERNAME
               valueFrom:
                 secretKeyRef:
-                  name: ledger-mysql-creds
+                  name: ledger-mysql-db-secret
                   key: username
             - name: DB_PASSWORD
               valueFrom:
                 secretKeyRef:
-                  name: ledger-mysql-creds
+                  name: ledger-mysql-db-secret
                   key: password
           resources:
             limits:
@@ -43,6 +51,10 @@ spec:
             requests:
               cpu: 100m
               memory: 128Mi
+          volumeMounts:
+            - name: tls-volume
+              mountPath: /etc/tls
+              readOnly: true
           livenessProbe:
             httpGet:
               path: /actuator/health/liveness
@@ -57,3 +69,8 @@ spec:
             initialDelaySeconds: 30
             periodSeconds: 5
             timeoutSeconds: 5
+      volumes:
+        - name: tls-volume
+          secret:
+            secretName: ledger-ssl-secret
+

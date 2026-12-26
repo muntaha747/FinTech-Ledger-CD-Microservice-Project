@@ -16,7 +16,7 @@ serviceAccount:
 ledgerSvc:
   type: NodePort
   ports:
-  - nodePort: 32000
+  - nodePort: 30001
     port: 8080
     protocol: TCP
     targetPort: 8080

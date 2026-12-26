@@ -4,7 +4,7 @@ metadata:
     name: ledger-config
     namespace: {{ .Release.Namespace }}
 data:
-    DB_URL: "jdbc:mysql://dev-ledger-mysql.cgpw86ey6ll7.us-east-1.rds.amazonaws.com"
+    DB_URL: "jdbc:mysql://mysql-svc:3306/ledgerdb"
     DDL_AUTO: "update"
     SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE: "3"
     SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE: "1"

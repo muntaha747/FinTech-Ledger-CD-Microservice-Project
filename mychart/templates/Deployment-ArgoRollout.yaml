@@ -7,7 +7,7 @@ metadata:
     app: ledger
 spec:
   replicas: 1
-  revisionHistoryLimit: 3
+  revisionHistoryLimit: 10
   strategy:
     blueGreen:
       activeService: ledger-svc
@@ -24,10 +24,34 @@ spec:
       serviceAccountName: ledger-serviceaccount
       imagePullSecrets:
         - name: ecr-secret
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - key: disktype
+                    operator: In
+                    values:
+                      - ssd
+      initContainers:
+        - name: init-mydb
+          image: busybox:1.28
+          command: ['sh', '-c', "until nslookup mysql-svc.$(cat /var/run/secrets/kubernetes.io/serviceaccount/namespace).svc.cluster.local; do echo waiting for mydb; sleep 2; done"]
+          resources:
+            limits:
+              cpu: 400m
+              memory: 500Mi
+            requests:
+              cpu: 100m
+              memory: 128Mi
       containers:
         - name: ledger
           image: "{{ .Values.ledger.image.repository }}:{{ .Values.ledger.image.tag }}"
           imagePullPolicy: IfNotPresent
+          lifecycle:
+            preStop:
+              exec:
+                command: ["/bin/sh", "-c", "sleep 15"]
           ports:
             - containerPort: 8080
           envFrom:

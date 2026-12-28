@@ -62,16 +62,31 @@ spec:
       destination:
         server: https://kubernetes.default.svc
         namespace: "{{.namespace}}"
+      ignoreDifferences:
+        - group: ""
+          kind: Service
+          jsonPointers:
+            - /spec/selector
+        - group: argoproj.io
+          kind: Rollout
+          jsonPointers:
+            - /spec/replicas
       syncPolicy:
-        automated:
-          prune: true
-          selfHeal: true
         syncOptions:
           - CreateNamespace=true
           - ServerSideApply=true
+          - RespectIgnoreDifferences=true
         retry:
           limit: 5
           backoff:
             duration: 30s
             factor: 2
             maxDuration: 5m
+  templatePatch: |
+    {{- if .autoSync }}
+    spec:
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+    {{- end }}
